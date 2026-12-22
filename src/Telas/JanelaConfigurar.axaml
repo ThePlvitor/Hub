@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Hub.Telas.JanelaConfigurar" Width="520" SizeToContent="Height" CanResize="False"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="28,24" Spacing="18">
+    <TextBlock x:Name="Titulo" FontSize="20" FontWeight="SemiBold" />
+    <StackPanel>
+      <TextBlock Classes="rotulo" Text="Nome" />
+      <TextBox x:Name="CampoNome" MaxLength="60" />
+    </StackPanel>
+    <StackPanel>
+      <TextBlock Classes="rotulo" Text="Descrição" />
+      <TextBox x:Name="CampoDescricao" MaxLength="200" />
+    </StackPanel>
+    <StackPanel x:Name="GrupoComando">
+      <TextBlock Classes="rotulo" Text="Comando" />
+      <TextBox x:Name="CampoComando" Watermark="node server.js" TextChanged="AoMudar" />
+      <TextBlock Classes="ajuda" Text="O que o Hub executa na pasta do aplicativo. Deixe vazio se for só uma página." />
+    </StackPanel>
+    <StackPanel>
+      <TextBlock Classes="rotulo" Text="Endereço" />
+      <TextBox x:Name="CampoEndereco" Watermark="http://localhost:3000" TextChanged="AoMudar" />
+      <TextBlock x:Name="AjudaEndereco" Classes="ajuda" Text="A página que o Hub abre. Deixe vazio se for um programa com janela própria." />
+    </StackPanel>
+    <StackPanel Spacing="4">
+      <CheckBox x:Name="CaixaJanela" Content="Abrir em janela própria, sem abas do navegador" />
+      <CheckBox x:Name="CaixaInicio" Content="Ligar junto com o Hub, sem abrir a janela" />
+    </StackPanel>
+    <TextBlock x:Name="Erro" IsVisible="False" Foreground="{StaticResource Aviso}" TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+      <Button x:Name="BotaoCancelar" Content="Cancelar" IsCancel="True" Click="AoCancelar" />
+      <Button x:Name="BotaoSalvar" Classes="principal" IsDefault="True" Click="AoSalvar" />
+    </StackPanel>
+  </StackPanel>
+</Window>

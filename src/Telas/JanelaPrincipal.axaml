@@ -1,0 +1,120 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:t="using:Hub.Telas" x:Class="Hub.Telas.JanelaPrincipal"
+        Title="Hub" Width="1040" Height="680" MinWidth="560" MinHeight="420" WindowStartupLocation="CenterScreen">
+  <Window.Styles>
+    <Style Selector="Border.cartao">
+      <Setter Property="Background" Value="{StaticResource Cartao}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Linha}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.cartao:pointerover">
+      <Setter Property="BorderBrush" Value="#4A5563" />
+    </Style>
+    <Style Selector="Button.capa /template/ ContentPresenter, Button.capa:pointerover /template/ ContentPresenter, Button.capa:pressed /template/ ContentPresenter, Button.capa:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource CartaoAtivo}" />
+    </Style>
+    <Style Selector="Button.capa">
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="TextBlock.situacao">
+      <Setter Property="Foreground" Value="{StaticResource Texto2}" />
+    </Style>
+    <Style Selector="TextBlock.situacao.ligado">
+      <Setter Property="Foreground" Value="{StaticResource Ligado}" />
+    </Style>
+    <Style Selector="TextBlock.situacao.erro">
+      <Setter Property="Foreground" Value="{StaticResource Aviso}" />
+    </Style>
+  </Window.Styles>
+
+  <DockPanel>
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="32,28,32,20">
+      <TextBlock Text="Meus aplicativos" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" />
+      <Button Grid.Column="1" Content="Opções" Margin="0,0,10,0">
+        <Button.Flyout>
+          <MenuFlyout Placement="BottomEdgeAlignedRight" Opening="AoAbrirOpcoes">
+            <MenuItem x:Name="ItemWindows" Header="Iniciar junto com o Windows" ToggleType="CheckBox" Click="AoTrocarInicio" />
+            <MenuItem Header="Abrir a pasta dos aplicativos" Click="AoAbrirPastaApps" />
+            <Separator />
+            <MenuItem Header="Sair e desligar os aplicativos" Click="AoSair" />
+          </MenuFlyout>
+        </Button.Flyout>
+      </Button>
+      <Button Grid.Column="2" Classes="principal" Content="Adicionar">
+        <Button.Flyout>
+          <MenuFlyout Placement="BottomEdgeAlignedRight">
+            <MenuItem Header="Pasta do computador" Click="AoAdicionarPasta" />
+            <MenuItem Header="Link da internet" Click="AoAdicionarLink" />
+          </MenuFlyout>
+        </Button.Flyout>
+      </Button>
+    </Grid>
+
+    <Panel>
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl x:Name="Lista" Margin="24,4,24,24">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="t:ItemApp">
+              <Border Classes="cartao" Width="228" Margin="8">
+                <StackPanel>
+                  <Button Classes="capa" Height="140" Click="AoAbrir" IsEnabled="{Binding PodeAbrir}"
+                          AutomationProperties.Name="{Binding Nome}">
+                    <Panel ClipToBounds="True">
+                      <Image Source="{Binding Imagem}" Stretch="UniformToFill" Opacity="0.4" RenderOptions.BitmapInterpolationMode="HighQuality">
+                        <Image.Effect><BlurEffect Radius="48" /></Image.Effect>
+                      </Image>
+                      <Border Width="76" Height="76" CornerRadius="18" ClipToBounds="True" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Image Source="{Binding Imagem}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                      </Border>
+                      <Border IsVisible="{Binding SemImagem}" Width="76" Height="76" CornerRadius="18" Background="#39424E"
+                              HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Inicial}" FontSize="34" FontWeight="SemiBold" Foreground="{StaticResource Texto}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      </Border>
+                    </Panel>
+                  </Button>
+                  <StackPanel Margin="16,14,16,16">
+                    <TextBlock Text="{Binding Nome}" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="situacao" Classes.ligado="{Binding Rodando}" Classes.erro="{Binding TemErro}"
+                               Text="{Binding Situacao}" ToolTip.Tip="{Binding Situacao}" FontSize="13" Margin="0,3,0,14" TextTrimming="CharacterEllipsis" />
+                    <Grid ColumnDefinitions="*,Auto">
+                      <Button Classes="principal" HorizontalAlignment="Stretch" Content="{Binding TextoBotao}" IsEnabled="{Binding PodeAbrir}" Click="AoAbrir" />
+                      <Button Grid.Column="1" Content="•••" Padding="11,8" Margin="8,0,0,0" AutomationProperties.Name="Mais opções">
+                        <Button.Flyout>
+                          <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <MenuItem Header="Desligar" IsVisible="{Binding PodeParar}" Click="AoParar" />
+                            <MenuItem Header="Configurar" Click="AoConfigurar" />
+                            <MenuItem Header="Ver registro" IsVisible="{Binding TemLog}" Click="AoVerLog" />
+                            <MenuItem Header="Abrir pasta" Click="AoAbrirPasta" />
+                            <Separator />
+                            <MenuItem Header="Remover do Hub" Click="AoRemover" />
+                          </MenuFlyout>
+                        </Button.Flyout>
+                      </Button>
+                    </Grid>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+
+      <StackPanel x:Name="Vazio" IsVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400" Margin="24,0,24,60">
+        <TextBlock Text="Nenhum aplicativo ainda" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <TextBlock Text="Escolha a pasta de um projeto seu. O Hub faz uma cópia dela e descobre como abrir."
+                   Foreground="{StaticResource Texto2}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,8,0,20" LineHeight="21" />
+        <Button Classes="principal" Content="Escolher uma pasta" HorizontalAlignment="Center" Click="AoAdicionarPasta" />
+      </StackPanel>
+    </Panel>
+  </DockPanel>
+</Window>

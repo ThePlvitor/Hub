@@ -1,0 +1,68 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Hub.App" Name="Hub" RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <Color x:Key="SystemAccentColor">#7CB7FF</Color>
+    <SolidColorBrush x:Key="Fundo" Color="#14171C" />
+    <SolidColorBrush x:Key="Cartao" Color="#1D2229" />
+    <SolidColorBrush x:Key="CartaoAtivo" Color="#262C35" />
+    <SolidColorBrush x:Key="Linha" Color="#2D343E" />
+    <SolidColorBrush x:Key="Texto" Color="#E8EBEF" />
+    <SolidColorBrush x:Key="Texto2" Color="#A3ADB9" />
+    <SolidColorBrush x:Key="Destaque" Color="#7CB7FF" />
+    <SolidColorBrush x:Key="SobreDestaque" Color="#0C1B2C" />
+    <SolidColorBrush x:Key="Ligado" Color="#63D29A" />
+    <SolidColorBrush x:Key="Aviso" Color="#F2B66D" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{StaticResource Fundo}" />
+      <Setter Property="Foreground" Value="{StaticResource Texto}" />
+      <Setter Property="FontFamily" Value="fonts:Inter#Inter" />
+      <Setter Property="FontSize" Value="14" />
+      <Setter Property="Icon" Value="avares://Hub/Recursos/hub.ico" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,8" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.principal /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource Destaque}" />
+      <Setter Property="Foreground" Value="{StaticResource SobreDestaque}" />
+      <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.principal:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#9AC8FF" />
+      <Setter Property="Foreground" Value="{StaticResource SobreDestaque}" />
+    </Style>
+    <Style Selector="Button.principal:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="{StaticResource CartaoAtivo}" />
+      <Setter Property="Foreground" Value="{StaticResource Texto2}" />
+    </Style>
+    <Style Selector="TextBlock.rotulo">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+    <Style Selector="TextBlock.ajuda">
+      <Setter Property="Foreground" Value="{StaticResource Texto2}" />
+      <Setter Property="FontSize" Value="12.5" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Margin" Value="0,5,0,0" />
+    </Style>
+  </Application.Styles>
+  <TrayIcon.Icons>
+    <TrayIcons>
+      <TrayIcon Icon="avares://Hub/Recursos/hub.ico" ToolTipText="Hub" Clicked="AoMostrar">
+        <TrayIcon.Menu>
+          <NativeMenu>
+            <NativeMenuItem Header="Abrir o Hub" Click="AoMostrar" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="Sair e desligar os aplicativos" Click="AoSair" />
+          </NativeMenu>
+        </TrayIcon.Menu>
+      </TrayIcon>
+    </TrayIcons>
+  </TrayIcon.Icons>
+</Application>
